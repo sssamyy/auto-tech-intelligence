@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyword Trends Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f1ea;
+            color: #4e342e;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #6d4c41;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #5d4037;
+        }
+
+        form {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        input[type="text"], select {
+            padding: 0.5rem;
+            border: 1px solid #8d6e63;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #795548;
+        }
+
+        .results {
+            margin-top: 2rem;
+        }
+
+        .results ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .results li {
+            background-color: #d7ccc8;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Keyword Trends Analysis</h1>
+    </header>
+    <main>
+        <form action="/keywords_trends" method="post">
+            <input type="text" name="keyword" placeholder="Enter a keyword" required>
+            <select name="time_period" required>
+                <option value="" disabled selected>Select Time Period</option>
+                <option value="7d">Last 7 Days</option>
+                <option value="30d">Last 30 Days</option>
+                <option value="1y">Last Year</option>
+            </select>
+            <button type="submit">Analyze Trends</button>
+        </form>
+
+        {% if trend_results %}
+            <div class="results">
+                <h2>Trend Results</h2>
+                <ul>
+                    {% for date, value in trend_results %}
+                        <li>{{ date }}: {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </main>
+</body>
+</html>

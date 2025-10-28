@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outil de Veille Technologique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f1ea;
+            color: #4e342e;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #6d4c41;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1, h2 {
+            color: #5d4037;
+        }
+
+        form {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #8d6e63;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            background-color: #8d6e63;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #795548;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #d7ccc8;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+
+        pre {
+            background-color: #efebe9;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .download-section {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: #d7ccc8;
+            border-radius: 4px;
+        }
+
+        .download-section a {
+            color: #5d4037;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .download-section a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>Outil de Veille Technologique</h1>
+    </header>
+    <main>
+        <form action="/scrape_analyze_crawl" method="post">
+            <input type="text" name="search_query" placeholder="Enter keywords to search">
+            <button type="submit">Scrape, Analyze, and Crawl</button>
+        </form>
+        <div class="new-feature-section">
+            <h2>Explore More Features</h2>
+            <a href="/keyword_trends" class="new-feature-link">Analyze Keyword Trends</a>
+        </div>
+        
+        {% if scraped_text %}
+            <h2>Scraped Text</h2>
+            <p>{{ scraped_text }}</p>
+        {% endif %}
+
+        {% if analyzed_entities %}
+            <h2>Analyzed Entities</h2>
+            <ul>
+                {% for entity in analyzed_entities %}
+                    <li>{{ entity[0] }} ({{ entity[1] }})</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if search_results %}
+            <h2>Search Results for "{{ search_query }}"</h2>
+            <ul>
+                {% for result in search_results %}
+                    <li>{{ result }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if data_summary %}
+            <h2>Data Summary</h2>
+            <pre>{{ data_summary | tojson }}</pre>
+        {% endif %}
+
+        {% if generated_report %}
+            <h2>Generated Report</h2>
+            <p>{{ generated_report }}</p>
+        {% endif %}
+
+        <div class="download-section">
+            <h2>Download Results</h2>
+            <p>Click the link below to download the results in JSON format:</p>
+            <a href="/download_results">Download JSON</a>
+        </div>
+    </main>
+</body>
+</html>
